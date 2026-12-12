@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: edutech-academy
+    runtime: node
+    plan: 0.5c-512mb
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_FILE
+        value: /var/data/data.json
+    disk:
+      name: edutech-data
+      mountPath: /var/data
+      sizeGB: 1
