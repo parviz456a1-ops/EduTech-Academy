@@ -75,4 +75,6 @@
   function openCourse(id){activeFilter='all';modalRender=()=>openCourse(id);renderCourse(id)}
   document.querySelectorAll('[data-course]').forEach(button=>button.onclick=()=>openCourse(button.dataset.course));
   document.querySelector('[data-i="allPrograms"]')?.addEventListener('click',event=>{event.preventDefault();document.querySelector('.program-grid')?.scrollIntoView({behavior:'smooth',block:'center'});document.querySelector('#nav')?.classList.remove('open')});
+  document.querySelector('#close')?.addEventListener('click',()=>document.querySelector('#modal')?.classList.remove('open','lesson-mode','course-mode'));
+  document.querySelector('#modal')?.addEventListener('click',event=>{if(event.target?.id==='modal')event.currentTarget.classList.remove('open','lesson-mode','course-mode')});
 })();
